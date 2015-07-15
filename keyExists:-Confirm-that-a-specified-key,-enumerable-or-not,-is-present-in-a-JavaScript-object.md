@@ -5,22 +5,21 @@ Check for the existence of a specified key in a specified object.
 ### Code:
 
 ```
-function keyExists(objectToSearch, keyToFind) {
-  var arrayOfKeys = Object.getOwnPropertyNames(objectToSearch);
-  var isKeyInArray = arrayOfKeys.indexOf(keyToFind) > -1;
-  return isKeyInArray;
+function keyExists(obj, key) {
+    var objectProperties = Object.getOwnPropertyNames(obj);
+    return objectProperties.indexOf(key) > -1;
 }
 ```
  
 ### Usage:
 
-keyExists tests for a key or property's existence in an object. It returns true even if the key has a falsy or undefined value.
+`keyExists(obj, key)` tests for a key or property's existence in an object. It returns true for any key that is present, even if the key has a falsy or undefined value.
 
 ``` 
 var myObject = {
-  "a": 1, 
-  "b": null, 
-  "c": undefined
+    "a": 1, 
+    "b": null, 
+    "c": undefined
 };
  
 keyExists(myObject, "a"); // true
@@ -29,56 +28,64 @@ keyExists(myObject, "c"); // true
 keyExists(myObject, "d"); // false
 ```
 
-In myObject, keys "a", "b", and "c" exist.
-Key "d" does not.
+In myObject, keys "a", "b", and "c" exist. Key "d" does not.
 
 ### Explanation:
  
-in JavaScript, `undefined` can mean one of two things. 
-It's returned when something does not exist. 
-But it is also a type of value.
+In JavaScript, `undefined` can mean one of two things.  It's returned when something does not exist.  But it is also a type of value.
 
 ```
 var obj = {
-  "here": undefined
+    "yesInObject": undefined
 };
 ```
 
-The key "here" exists, with a value of undefined.
-The key "notHere" doesn't exist.
- 
-However, checking for equality to `undefined` will give the same result in both cases.
+In that object, the string "yesInObject" is a key and the string "notInObject" isn't. However, checking for equality to `undefined` will give the same result in both cases.
 
 ```
-obj.here === undefined; // true
-obj.notHere === undefined; // true
+obj.yesInObject === undefined; // true
+obj.notInObject === undefined; // true
 ```
  
-Likewise with the typeof operator.
-In both cases, it returns the string 'undefined'.
+Likewise with the typeof operator. In both cases, it returns the string 'undefined'.
 
 ```
-typeof obj.here === 'undefined'; // true
-typeof obj.notHere === 'undefined'; // true
+typeof obj.yesInObject === 'undefined'; // true
+typeof obj.notInObject === 'undefined'; // true
 ```
+So how do you tell the difference?
 
-So here's how to accurately test for a key's existence.
-
-```
-keys = Object.getOwnPropertyNames(obj);
-```
- 
-This function returns an array containing the keys of `obj`, including the non-enumerable keys that `for prop in obj` and `Object.keys(obj)` would not detect.
-
-So now, check for the existence of a key in that array. The array method indexOf() returns -1 if a value is not present in an array.
+Here's how.
 
 ```
-keys.indexOf("here") > -1; // true
-keys.indexOf("notHere") > -1; // false
+Object.getOwnPropertyNames(obj);
 ```
 
-That should do it.
- 
+This method returns an array containing _all_ the properties of an object, even non-enumerable properties which are skipped by `for prop in obj` and `Object.keys(obj)`. And it includes properties of _only_ the specified object, not the object's ancestors on the prototype chain.
+
+So, just use `getOwnPropertyNames` to get an array of an object's properties...
+
+```
+var objectProperties = Object.getOwnPropertyNames(obj);
+```
+
+...and check for the existence of a particular key in that array. The array method indexOf() returns -1 for an element that is not present in an array, so...
+
+```
+objectProperties.indexOf("yesInObject") > -1; // true
+objectProperties.indexOf("notInObject") > -1; // false
+```
+
+And now put it all together.
+
+```
+function keyExists(obj, key) {
+    var objectProperties = Object.getOwnPropertyNames(obj);
+    return objectProperties.indexOf(key) > -1;
+}
+```
+- - - - - 
+
 Remember in older browsers you'll need a polyfill for Object.getOwnPropertyNames() and indexOf(). Here's one:
 
 https://github.com/Financial-Times/polyfill-service
