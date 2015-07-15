@@ -86,8 +86,4 @@ function keyExists(obj, key) {
 ```
 - - - - - 
 
-Remember in older browsers you'll need a polyfill for Object.getOwnPropertyNames() and indexOf(). Here's one:
-
-https://github.com/Financial-Times/polyfill-service
-
-POSSIBLE EDGE CASE: This polyfill works in IE 8 because IE 8 doesn't support non-enumerable properties. However, there's a [hack](http://stackoverflow.com/questions/17934888/how-to-add-non-enumerable-property-in-javascript-for-ie8) that allows adding the property `enumerable: false` to objects in IE 8. Not sure how that would affect the polyfill...
+Remember in older browsers you'll need a polyfill for Object.getOwnPropertyNames() and indexOf().
