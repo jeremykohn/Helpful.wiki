@@ -84,6 +84,5 @@ function keyExists(obj, key) {
     return objectProperties.indexOf(key) > -1;
 }
 ```
-- - - - - 
 
 Remember in older browsers you'll need a polyfill for Object.getOwnPropertyNames() and indexOf().
